@@ -12,6 +12,9 @@ into a living marketplace on World Chain, and we're truly grateful.
 
 - The Otterverse team will no longer develop, maintain or moderate the app.
 - Creating new listings in the app has been turned off.
+- **Purchased files will no longer be available.** Files were kept on Otterverse's private storage and
+  could only be downloaded through the app. Once the app goes offline, they can't be downloaded anymore.
+  If the app is still online, download your purchased files now.
 
 ### The contracts live on
 
@@ -20,6 +23,10 @@ without us. Anyone can still interact with them directly, build a new frontend o
 
 **Your NFTs are still yours.** Your **Listing NFTs** and **Access NFTs** stay in your wallet. You can keep
 holding them, transfer them, use them, or trade them through the Otterverse NFT Marketplace contract.
+Access NFTs remain on-chain proof of your purchases, but they no longer unlock file downloads.
+
+Anyone building a new frontend for the Otterverse Market contract will need to provide their own file
+storage and download access, because the contract only stores a file reference (`fileCID`), not the file itself.
 
 ### Keep it going
 
@@ -136,7 +143,7 @@ query MyAccessTokens($owner: Bytes!) {
 | | Address |
 |---|---|
 | Proxy (use this) | `0xdc42A83f6C7165bE0cDFb0d26321D1181a3250F8` |
-| Implementation | `0x05925F74bf97f5c3670246a41AF228F002f7700B` |
+| Implementation | `0x58548c6846ac46addf631d75120c98e73ad83688` |
 
 Start block: `21163257`
 
