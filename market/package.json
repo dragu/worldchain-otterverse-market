@@ -1,0 +1,16 @@
+{
+  "name": "otterverse-subgraph",
+  "version": "1.0.0",
+  "license": "MIT",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "graph deploy --node <GRAPH_NODE_URL> --ipfs <IPFS_NODE_URL> <SUBGRAPH_NAME>"
+  },
+  "dependencies": {
+    "@graphprotocol/graph-ts": "^0.31.0"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.56.0"
+  }
+}

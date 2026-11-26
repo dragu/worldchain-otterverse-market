@@ -1,0 +1,180 @@
+# ......................................................................
+# Core Entities: Listing, Purchase, Review, AccessToken
+# ......................................................................
+
+type Listing @entity(immutable: false) {
+  # Core Identifier
+  id: ID!                   # listingId as String
+
+  # From ListingCreated Event
+  listingId: BigInt!
+  seller: Bytes!
+  owner: Bytes!
+  paymentToken: Bytes!
+  pricePerItem: BigInt!
+  maxSupply: BigInt!
+  sold: BigInt!
+  allowResale: Boolean!
+  accessTokenMetadataURL: String!
+
+  # File Metadata
+  fileCID: String!
+  fileSizeKB: BigInt!
+  title: String!
+  description: String!
+  category: String!
+  licenseType: String!
+
+  # State & Flags
+  active: Boolean!
+  wasDeactivatedByOperator: Boolean
+
+  # Review Stats
+  ratingsSum: BigInt!
+  totalReviews: BigInt!
+
+  # Timestamps & Status Tracking
+  createdAt: BigInt!
+  activatedAt: BigInt!
+  updatedAt: BigInt!
+  deactivatedAt: BigInt
+  flaggedAt: BigInt
+
+  # Relationships
+  purchases: [Purchase!]! @derivedFrom(field: "listing")
+  reviews: [Review!]! @derivedFrom(field: "listing")
+  accessTokens: [AccessToken!]! @derivedFrom(field: "listing")
+}
+
+type Purchase @entity(immutable: true) {
+  id: ID!
+  listing: Listing!
+  buyer: Bytes!
+  lastMintedAccessTokenId: BigInt!
+  quantity: BigInt!
+  totalPrice: BigInt!
+  purchasedAt: BigInt!
+}
+
+type Review @entity(immutable: true) {
+  id: ID!
+  listing: Listing!
+  reviewer: Bytes!
+  rating: Int!
+  comment: String!
+  reviewedAt: BigInt!
+}
+
+type AccessToken @entity(immutable: false) {
+  id: ID!
+  listing: Listing!
+  owner: Bytes!
+  mintedAt: BigInt!
+  updatedAt: BigInt!
+}
+
+# ......................................................................
+# Entities related to configuration, roles, and system events
+# ......................................................................
+
+
+type AdminChange @entity(immutable: true) {
+  id: ID!
+  previousAdmin: Bytes!
+  newAdmin: Bytes!
+  changedAt: BigInt!
+}
+
+type AllowedToken @entity(immutable: false) {
+  id: ID!
+  token: Bytes!
+  allowed: Boolean!
+  changedAt: BigInt!
+}
+
+type BeaconUpgrade @entity(immutable: true) {
+  id: ID!
+  beacon: Bytes!
+  upgradedAt: BigInt!
+}
+
+type PlatformFeeConfig @entity(immutable: false) {
+  id: ID!
+  feeRecipient: Bytes
+  feePercent: BigInt
+  updatedAt: BigInt!
+}
+
+
+type RoleAdminChange @entity(immutable: true) {
+  id: ID!
+  role: Bytes!
+  previousAdminRole: Bytes!
+  newAdminRole: Bytes!
+  changedAt: BigInt!
+}
+
+type RoleGrant @entity(immutable: true) {
+  id: ID!
+  role: Bytes!
+  account: Bytes!
+  sender: Bytes!
+  grantedAt: BigInt!
+}
+
+type RoleRevoke @entity(immutable: true) {
+  id: ID!
+  role: Bytes!
+  account: Bytes!
+  sender: Bytes!
+  revokedAt: BigInt!
+}
+
+type TokenDiscount @entity(immutable: false) {
+  id: ID!
+  token: Bytes!
+  discountPercent: BigInt!
+  setAt: BigInt!
+}
+
+type TokenUsdRate @entity(immutable: false) {
+  id: ID!
+  token: Bytes!
+  rate: BigInt!
+  updatedAt: BigInt!
+}
+
+
+type TokenRescue @entity(immutable: true) {
+  id: ID!
+  token: Bytes!
+  recipient: Bytes!
+  amount: BigInt!
+  rescuer: Bytes!
+  rescuedAt: BigInt!
+}
+
+
+type Upgrade @entity(immutable: true) {
+  id: ID!
+  implementation: Bytes!
+  upgradedAt: BigInt!
+}
+
+type UserBan @entity(immutable: true) {
+  id: ID!
+  user: Bytes!
+  bannedAt: BigInt!
+}
+
+type UserUnban @entity(immutable: true) {
+  id: ID!
+  user: Bytes!
+  unbannedAt: BigInt!
+}
+
+type Initialization @entity(immutable: true) {
+  id: ID!
+  version: Int!
+  initializedAt: BigInt!
+}

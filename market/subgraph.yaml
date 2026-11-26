@@ -1,0 +1,130 @@
+specVersion: 0.0.5
+schema:
+  file: ./schema.graphql # Use relative path
+
+dataSources:
+  - kind: ethereum/contract
+    name: Marketplace
+    network: worldchain
+    source:
+      address: "0x47Be4949552E101184a029Ce53eA0d17f81be86c"
+      abi: Marketplace
+      startBlock: 13267469
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7 # Use a recent API version
+      language: wasm/assemblyscript
+      file: ./mappings/marketplace.ts # Use relative path
+      entities: # List ALL entities potentially modified by this mapping
+        - Listing
+        - Purchase
+        - Review
+        - AccessToken # Created during purchase
+        - AdminChange
+        - AllowedToken
+        - BeaconUpgrade
+        - Initialization
+        - PlatformFeeConfig
+        - RoleAdminChange
+        - RoleGrant
+        - RoleRevoke
+        - TokenDiscount
+        - TokenUsdRate
+        - TokenRescue
+        - Upgrade
+        - UserBan
+        - UserUnban
+      abis:
+        - name: Marketplace
+          file: ./abis/Marketplace.json # Use relative path
+      eventHandlers:
+        # Core Listing Events
+        - event: ListingCreated(uint256,indexed address,address,uint256,uint256,string,string,string,string,bool,bool,uint256,string,uint256,string)
+          handler: handleListingCreated
+        - event: ListingCreated(uint256,indexed address,address,uint256,uint256,string,string,string,string,bool,bool,uint256,string,uint256)
+          handler: handleListingCreated
+        - event: ListingUpdated(uint256,uint256,string,string,string,bool)
+          handler: handleListingUpdated
+        - event: ListingActivated(uint256)
+          handler: handleListingActivated
+        - event: ListingDeactivated(uint256)
+          handler: handleListingDeactivated
+        - event: ListingFlagsSet(uint256,bool,bool)
+          handler: handleListingFlagsSet
+        - event: ListingPurchased(uint256,indexed address,uint256,uint256,uint256)
+          handler: handleListingPurchased
+        - event: ReviewSubmitted(uint256,indexed address,uint8,string)
+          handler: handleReviewSubmitted
+        # System/Config Events
+        - event: AdminChanged(address,address)
+          handler: handleAdminChanged
+        - event: AllowedTokenSet(address,bool)
+          handler: handleAllowedTokenSet
+        - event: BeaconUpgraded(indexed address)
+          handler: handleBeaconUpgraded
+        - event: Initialized(uint8)
+          handler: handleInitialized
+        - event: PlatformFeeRecipientUpdated(address)
+          handler: handlePlatformFeeRecipientUpdated
+        - event: PlatformFeeUpdated(uint256)
+          handler: handlePlatformFeeUpdated
+        - event: RoleAdminChanged(indexed bytes32,indexed bytes32,indexed bytes32)
+          handler: handleRoleAdminChanged
+        - event: RoleGranted(indexed bytes32,indexed address,indexed address)
+          handler: handleRoleGranted
+        - event: RoleRevoked(indexed bytes32,indexed address,indexed address)
+          handler: handleRoleRevoked
+        - event: TokenDiscountPercentSet(indexed address,uint256)
+          handler: handleTokenDiscountPercentSet
+        - event: TokenUsdRateUpdated(address,uint256)
+          handler: handleTokenUsdRateUpdated
+        - event: TokensRescued(indexed address,indexed address,uint256,indexed address)
+          handler: handleTokensRescued
+        - event: Upgraded(indexed address)
+          handler: handleUpgraded
+        - event: UserBanned(address)
+          handler: handleUserBanned
+        - event: UserUnbanned(address)
+          handler: handleUserUnbanned
+
+  - kind: ethereum/contract
+    name: ListingNFT
+    network: worldchain
+    source:
+      address: "0x9a949544Fd9CD752eC7d5D05609b6937d56eF5cD"
+      abi: ListingNFT
+      startBlock: 13267469
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7 # Use a recent API version
+      language: wasm/assemblyscript
+      file: ./mappings/listingNFT.ts # Use relative path
+      entities:
+        - Listing # Only modifies Listing
+      abis:
+        - name: ListingNFT
+          file: ./abis/ListingNFT.json # Use relative path
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,indexed uint256)
+          handler: handleTransfer
+
+  - kind: ethereum/contract
+    name: AccessNFT
+    network: worldchain
+    source:
+      address: "0x72E33648076e801F5c4501fb4b2a79DC3F40A91e"
+      abi: AccessNFT # Use correct ABI name
+      startBlock: 13267469
+    mapping:
+      kind: ethereum/events
+      apiVersion: 0.0.7 # Use a recent API version
+      language: wasm/assemblyscript
+      file: ./mappings/accessNFT.ts # New mapping file
+      entities:
+        - AccessToken # Only modifies AccessToken
+      abis:
+        - name: AccessNFT # Use correct ABI name
+          file: ./abis/AccessNFT.json # Corrected file path
+      eventHandlers:
+        - event: Transfer(indexed address,indexed address,indexed uint256)
+          handler: handleTransfer # Handler function in accessNFT.ts
