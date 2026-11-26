@@ -1,0 +1,1052 @@
+[{
+  "type": "constructor",
+  "inputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "PERMIT2",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "contract IPermit2",
+    "name": "",
+    "type": "address"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "ROLE_ADMIN",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "ROLE_OPERATOR",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "ROLE_UPGRADER",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "bytes32",
+    "name": "",
+    "type": "bytes32"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "BPS_DENOMINATOR",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "MAX_PLATFORM_FEE_BPS",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "MAX_REFERRER_FEE_BPS",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "name": "initialize",
+  "inputs": [{
+    "internalType": "address",
+    "name": "admin",
+    "type": "address"
+  }, {
+    "internalType": "address",
+    "name": "feeRecipient_",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "platformFeeBps_",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "referrerFeeBps_",
+    "type": "uint256"
+  }, {
+    "internalType": "address[]",
+    "name": "initialPaymentTokens",
+    "type": "address[]"
+  }, {
+    "internalType": "address[]",
+    "name": "initialCollections",
+    "type": "address[]"
+  }, {
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard[]",
+    "name": "collectionStandards",
+    "type": "uint8[]"
+  }, {
+    "internalType": "bool[]",
+    "name": "collectionResaleGuards",
+    "type": "bool[]"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "pause",
+  "inputs": [],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "unpause",
+  "inputs": [],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "setPaymentToken",
+  "inputs": [{
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+  }, {
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "setCollectionConfig",
+  "inputs": [{
+    "internalType": "address",
+    "name": "collection",
+    "type": "address"
+  }, {
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+  }, {
+    "internalType": "bool",
+    "name": "enforceResaleGuard",
+    "type": "bool"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "setFeeRecipient",
+  "inputs": [{
+    "internalType": "address",
+    "name": "newRecipient",
+    "type": "address"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "setFees",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "platformFeeBps_",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "referrerFeeBps_",
+    "type": "uint256"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "setMinBidIncrementBps",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "newMinBidIncrementBps",
+    "type": "uint256"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "createBuyNowListing",
+  "inputs": [{
+    "internalType": "address",
+    "name": "nftContract",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "tokenId",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "amount",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "unitPrice",
+    "type": "uint256"
+  }, {
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "createAuctionListing",
+  "inputs": [{
+    "internalType": "address",
+    "name": "nftContract",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "tokenId",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "reservePrice",
+    "type": "uint256"
+  }, {
+    "internalType": "uint64",
+    "name": "startTime",
+    "type": "uint64"
+  }, {
+    "internalType": "uint64",
+    "name": "endTime",
+    "type": "uint64"
+  }, {
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "updateListingDetails",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "newPaymentToken",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "newPriceOrReserve",
+    "type": "uint256"
+  }, {
+    "internalType": "uint64",
+    "name": "newEndTime",
+    "type": "uint64"
+  }, {
+    "internalType": "string",
+    "name": "newTitle",
+    "type": "string"
+  }, {
+    "internalType": "string",
+    "name": "newDescription",
+    "type": "string"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "cancelListing",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "buyNow",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "quantity",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "referrer",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "maxExpectedPrice",
+    "type": "uint256"
+  }, {
+    "internalType": "uint64",
+    "name": "expectedListingVersion",
+    "type": "uint64"
+  }, {
+    "internalType": "struct OtterverseNftMarketplace.Permit2Params",
+    "name": "permitParams",
+    "type": "tuple",
+    "components": [{
+      "internalType": "struct IPermit2.PermitTransferFrom",
+      "name": "permit",
+      "type": "tuple",
+      "components": [{
+        "internalType": "struct IPermit2.TokenPermissions",
+        "name": "permitted",
+        "type": "tuple",
+        "components": [{
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }, {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }]
+      }, {
+        "internalType": "uint256",
+        "name": "nonce",
+        "type": "uint256"
+      }, {
+        "internalType": "uint256",
+        "name": "deadline",
+        "type": "uint256"
+      }]
+    }, {
+      "internalType": "struct IPermit2.SignatureTransferDetails",
+      "name": "transferDetails",
+      "type": "tuple",
+      "components": [{
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      }, {
+        "internalType": "uint256",
+        "name": "requestedAmount",
+        "type": "uint256"
+      }]
+    }, {
+      "internalType": "address",
+      "name": "permitOwner",
+      "type": "address"
+    }, {
+      "internalType": "bytes",
+      "name": "permitSignature",
+      "type": "bytes"
+    }]
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "placeBid",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "bidAmount",
+    "type": "uint256"
+  }, {
+    "internalType": "struct OtterverseNftMarketplace.Permit2Params",
+    "name": "permitParams",
+    "type": "tuple",
+    "components": [{
+      "internalType": "struct IPermit2.PermitTransferFrom",
+      "name": "permit",
+      "type": "tuple",
+      "components": [{
+        "internalType": "struct IPermit2.TokenPermissions",
+        "name": "permitted",
+        "type": "tuple",
+        "components": [{
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }, {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }]
+      }, {
+        "internalType": "uint256",
+        "name": "nonce",
+        "type": "uint256"
+      }, {
+        "internalType": "uint256",
+        "name": "deadline",
+        "type": "uint256"
+      }]
+    }, {
+      "internalType": "struct IPermit2.SignatureTransferDetails",
+      "name": "transferDetails",
+      "type": "tuple",
+      "components": [{
+        "internalType": "address",
+        "name": "to",
+        "type": "address"
+      }, {
+        "internalType": "uint256",
+        "name": "requestedAmount",
+        "type": "uint256"
+      }]
+    }, {
+      "internalType": "address",
+      "name": "permitOwner",
+      "type": "address"
+    }, {
+      "internalType": "bytes",
+      "name": "permitSignature",
+      "type": "bytes"
+    }]
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "settleAuction",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "referrer",
+    "type": "address"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "name": "withdrawProceeds",
+  "inputs": [{
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+  }],
+  "outputs": [],
+  "stateMutability": "nonpayable"
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "listings",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }],
+  "outputs": [{
+    "internalType": "address",
+    "name": "seller",
+    "type": "address"
+  }, {
+    "internalType": "address",
+    "name": "nftContract",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "tokenId",
+    "type": "uint256"
+  }, {
+    "internalType": "uint256",
+    "name": "amountRemaining",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "internalType": "uint256",
+    "name": "priceOrReserve",
+    "type": "uint256"
+  }, {
+    "internalType": "uint64",
+    "name": "startTime",
+    "type": "uint64"
+  }, {
+    "internalType": "uint64",
+    "name": "endTime",
+    "type": "uint64"
+  }, {
+    "internalType": "enum OtterverseNftMarketplace.ListingMode",
+    "name": "mode",
+    "type": "uint8"
+  }, {
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "internalType": "bool",
+    "name": "active",
+    "type": "bool"
+  }, {
+    "internalType": "uint64",
+    "name": "version",
+    "type": "uint64"
+  }, {
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }],
+  "stateMutability": "view"
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "auctions",
+  "inputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "highestBid",
+    "type": "uint256"
+  }, {
+    "internalType": "address",
+    "name": "highestBidder",
+    "type": "address"
+  }, {
+    "internalType": "bool",
+    "name": "settled",
+    "type": "bool"
+  }],
+  "stateMutability": "view"
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "paymentTokens",
+  "inputs": [{
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+  }],
+  "outputs": [{
+    "internalType": "bool",
+    "name": "",
+    "type": "bool"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "collectionConfigs",
+  "inputs": [{
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+  }],
+  "outputs": [{
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+  }, {
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "internalType": "bool",
+    "name": "enforceResaleGuard",
+    "type": "bool"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "pendingBalances",
+  "inputs": [{
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+  }, {
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+  }],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "platformFeeBps",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "referrerFeeBps",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "minBidIncrementBps",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "feeRecipient",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "address",
+    "name": "",
+    "type": "address"
+  }]
+}, {
+  "type": "function",
+  "stateMutability": "view",
+  "name": "nextListingId",
+  "inputs": [],
+  "outputs": [{
+    "internalType": "uint256",
+    "name": "",
+    "type": "uint256"
+  }]
+}, {
+  "type": "event",
+  "name": "BuyNowListingCreated",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "seller",
+    "type": "address"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "nftContract",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "tokenId",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "amount",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "price",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "AuctionListingCreated",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "seller",
+    "type": "address"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "nftContract",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "tokenId",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "reservePrice",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "startTime",
+    "type": "uint64"
+  }, {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "endTime",
+    "type": "uint64"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "ListingUpdated",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "priceOrReserve",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "endTime",
+    "type": "uint64"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "title",
+    "type": "string"
+  }, {
+    "indexed": false,
+    "internalType": "string",
+    "name": "description",
+    "type": "string"
+  }, {
+    "indexed": false,
+    "internalType": "uint64",
+    "name": "version",
+    "type": "uint64"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "ListingCancelled",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "seller",
+    "type": "address"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "ListingFilled",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "buyer",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "quantity",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "totalPrice",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "address",
+    "name": "referrer",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "amountRemainingAfter",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "BidPlaced",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "bidder",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "amount",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "minNextBid",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "BidRefunded",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "bidder",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "amount",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "AuctionSettled",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "uint256",
+    "name": "listingId",
+    "type": "uint256"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "winner",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "winningBid",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "address",
+    "name": "paymentToken",
+    "type": "address"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "Withdrawal",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+  }, {
+    "indexed": true,
+    "internalType": "address",
+    "name": "account",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "amount",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "FeesUpdated",
+  "inputs": [{
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "platformFeeBps",
+    "type": "uint256"
+  }, {
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "referrerFeeBps",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "FeeRecipientUpdated",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "address",
+    "name": "newRecipient",
+    "type": "address"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "MinBidIncrementUpdated",
+  "inputs": [{
+    "indexed": false,
+    "internalType": "uint256",
+    "name": "newMinBidIncrementBps",
+    "type": "uint256"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "PaymentTokenConfigured",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "address",
+    "name": "token",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+  }],
+  "anonymous": false
+}, {
+  "type": "event",
+  "name": "CollectionConfigured",
+  "inputs": [{
+    "indexed": true,
+    "internalType": "address",
+    "name": "collection",
+    "type": "address"
+  }, {
+    "indexed": false,
+    "internalType": "enum OtterverseNftMarketplace.TokenStandard",
+    "name": "standard",
+    "type": "uint8"
+  }, {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "allowed",
+    "type": "bool"
+  }, {
+    "indexed": false,
+    "internalType": "bool",
+    "name": "enforceResaleGuard",
+    "type": "bool"
+  }],
+  "anonymous": false
+}]

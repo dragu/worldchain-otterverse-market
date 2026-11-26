@@ -1,0 +1,212 @@
+{
+  "version": "1",
+  "name": "otterverse_dev2/nft-marketplace",
+  "abis": {
+    "NftMarketplace": {
+      "path": "./abis/NftMarketplace.json"
+    }
+  },
+  "instances": [
+    {
+      "abi": "NftMarketplace",
+      "address": "0xdc42A83f6C7165bE0cDFb0d26321D1181a3250F8",
+      "startBlock": 21163257,
+      "chain": "worldchain",
+      "enrich": {
+        "options": {
+          "imports": [
+            "BigInt"
+          ]
+        },
+        "handlers": {
+          "BuyNowListingCreated(indexed uint256,indexed address,indexed address,uint8,uint256,uint256,address,uint256,string,string)": {
+            "entities": {
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "listingId uint256": "event.params.listingId",
+                    "seller address": "event.params.seller.toHexString()",
+                    "nftContract address": "event.params.nftContract.toHexString()",
+                    "tokenStandard uint8": "BigInt.fromI32(event.params.standard)",
+                    "tokenId uint256": "event.params.tokenId",
+                    "amountRemaining uint256": "event.params.amount",
+                    "paymentToken address": "event.params.paymentToken.toHexString()",
+                    "price uint256": "event.params.price",
+                    "mode string": "\"buyNow\"",
+                    "title string": "event.params.title",
+                    "description string": "event.params.description",
+                    "active boolean": "true",
+                    "version uint64": "BigInt.fromI32(1)",
+                    "createdAt uint256": "event.block.timestamp",
+                    "updatedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "AuctionListingCreated(indexed uint256,indexed address,indexed address,uint8,uint256,address,uint256,uint64,uint64,string,string)": {
+            "entities": {
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "listingId uint256": "event.params.listingId",
+                    "seller address": "event.params.seller.toHexString()",
+                    "nftContract address": "event.params.nftContract.toHexString()",
+                    "tokenStandard uint8": "BigInt.fromI32(event.params.standard)",
+                    "tokenId uint256": "event.params.tokenId",
+                    "amountRemaining uint256": "BigInt.fromI32(1)",
+                    "paymentToken address": "event.params.paymentToken.toHexString()",
+                    "price uint256": "event.params.reservePrice",
+                    "mode string": "\"auction\"",
+                    "title string": "event.params.title",
+                    "description string": "event.params.description",
+                    "startTime uint64": "event.params.startTime",
+                    "endTime uint64": "event.params.endTime",
+                    "active boolean": "true",
+                    "version uint64": "BigInt.fromI32(1)",
+                    "createdAt uint256": "event.block.timestamp",
+                    "updatedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "ListingUpdated(indexed uint256,indexed address,uint256,uint64,string,string,uint64)": {
+            "entities": {
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "paymentToken address": "event.params.paymentToken.toHexString()",
+                    "price uint256": "event.params.priceOrReserve",
+                    "endTime uint64": "event.params.endTime",
+                    "title string": "event.params.title",
+                    "description string": "event.params.description",
+                    "version uint64": "event.params.version",
+                    "updatedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "ListingCancelled(indexed uint256,indexed address)": {
+            "entities": {
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "active boolean": "false",
+                    "amountRemaining uint256": "BigInt.fromI32(0)",
+                    "cancelledAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "ListingFilled(indexed uint256,indexed address,uint256,uint256,indexed address,address,uint256)": {
+            "entities": {
+              "NftSale": [
+                {
+                  "id": "event.transaction.hash.toHexString() + '-' + event.logIndex.toString()",
+                  "mapping": {
+                    "listingId string": "event.params.listingId.toString()",
+                    "listing NftListing": "event.params.listingId.toString()",
+                    "buyer address": "event.params.buyer.toHexString()",
+                    "quantity uint256": "event.params.quantity",
+                    "totalPrice uint256": "event.params.totalPrice",
+                    "paymentToken address": "event.params.paymentToken.toHexString()",
+                    "referrer address": "event.params.referrer.toHexString()",
+                    "executedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ],
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "amountRemaining uint256": "event.params.amountRemainingAfter",
+                    "active boolean": "event.params.amountRemainingAfter.gt(BigInt.zero())",
+                    "settledAt uint256": "event.params.amountRemainingAfter.gt(BigInt.zero()) ? null : event.block.timestamp",
+                    "winner address": "event.params.buyer.toHexString()",
+                    "winningBid uint256": "event.params.totalPrice",
+                    "updatedAt uint256": "event.block.timestamp",
+                    "lastSaleAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "BidPlaced(indexed uint256,indexed address,uint256,uint256)": {
+            "entities": {
+              "NftBid": [
+                {
+                  "id": "event.transaction.hash.toHexString() + '-' + event.logIndex.toString()",
+                  "mapping": {
+                    "listingId string": "event.params.listingId.toString()",
+                    "bidder address": "event.params.bidder.toHexString()",
+                    "amount uint256": "event.params.amount",
+                    "minNextBid uint256": "event.params.minNextBid",
+                    "bidAt uint256": "event.block.timestamp"
+                  }
+                }
+              ],
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "price uint256": "event.params.amount",
+                    "lastBidder address": "event.params.bidder.toHexString()",
+                    "lastBidAmount uint256": "event.params.amount",
+                    "updatedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "AuctionSettled(indexed uint256,indexed address,uint256,address)": {
+            "entities": {
+              "NftListing": [
+                {
+                  "id": "event.params.listingId.toString()",
+                  "explicit_id": true,
+                  "mapping": {
+                    "active boolean": "false",
+                    "amountRemaining uint256": "BigInt.fromI32(0)",
+                    "price uint256": "event.params.winningBid",
+                    "settledAt uint256": "event.block.timestamp",
+                    "winner address": "event.params.winner.toHexString()",
+                    "winningBid uint256": "event.params.winningBid",
+                    "updatedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          },
+          "BidRefunded(indexed uint256,indexed address,uint256)": {
+            "entities": {
+              "NftBidRefund": [
+                {
+                  "id": "event.transaction.hash.toHexString() + '-' + event.logIndex.toString()",
+                  "mapping": {
+                    "listingId string": "event.params.listingId.toString()",
+                    "bidder address": "event.params.bidder.toHexString()",
+                    "amount uint256": "event.params.amount",
+                    "refundedAt uint256": "event.block.timestamp"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}
