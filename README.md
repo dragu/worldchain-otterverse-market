@@ -1,9 +1,44 @@
 # worldchain-otterverse-market
 
-Subgraphs for the **Otterverse** marketplace contracts on World Chain.
+## Farewell from Otterverse 🦦
 
-The Otterverse app is being shut down, but its contracts are still live on-chain and can still be
-used directly. This repository contains everything needed to index them yourself.
+After an incredible journey, we're announcing the end of **official support for Otterverse**.
+
+Thank you to every creator who listed their work, every buyer who supported independent creators, and
+everyone who traded, bid, reviewed, reported bugs and shared feedback along the way. You turned an idea
+into a living marketplace on World Chain, and we're truly grateful.
+
+### What this means
+
+- The Otterverse team will no longer develop, maintain or moderate the app.
+- Creating new listings in the app has been turned off.
+
+### The contracts live on
+
+Otterverse is a web3 project, and its smart contracts are deployed on **World Chain** and keep working
+without us. Anyone can still interact with them directly, build a new frontend on top of them, or index them.
+
+**Your NFTs are still yours.** Your **Listing NFTs** and **Access NFTs** stay in your wallet. You can keep
+holding them, transfer them, use them, or trade them through the Otterverse NFT Marketplace contract.
+
+### Keep it going
+
+This repository contains everything needed to index these contracts: ABIs, subgraph schemas, mappings
+and deployment instructions (see below).
+
+If you'd like to keep Otterverse alive, you're more than welcome to. Spin up your own subgraph, build a
+new interface, fork it, improve it, make it yours. The contracts are permissionless, and the community
+can carry them forward.
+
+Thank you for being part of Otterverse. It's been a pleasure building this with you. 💙
+
+*— The Otterverse Team*
+
+---
+
+## Subgraphs
+
+This repository contains subgraphs for the Otterverse marketplace contracts on World Chain.
 
 | Directory | What it indexes | Tooling |
 |---|---|---|
