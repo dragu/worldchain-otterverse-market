@@ -23,7 +23,8 @@ without us. Anyone can still interact with them directly, build a new frontend o
 
 **Your NFTs are still yours.** Your **Listing NFTs** and **Access NFTs** stay in your wallet. You can keep
 holding them, transfer them, use them, or trade them through the Otterverse NFT Marketplace contract.
-Access NFTs remain on-chain proof of your purchases, but they no longer unlock file downloads.
+Access NFTs remain on-chain proof of your purchases, but they no longer unlock file downloads. An Access
+NFT can be transferred or traded only if its listing allowed resale.
 
 Anyone building a new frontend for the Otterverse Market contract will need to provide their own file
 storage and download access, because the contract only stores a file reference (`fileCID`), not the file itself.
@@ -32,6 +33,10 @@ storage and download access, because the contract only stores a file reference (
 
 This repository contains everything needed to index these contracts: ABIs, subgraph schemas, mappings
 and deployment instructions (see below).
+
+To list or buy without the Otterverse app, see **[Using the contracts directly](docs/usage.md)**.
+Please read its warnings first: token exchange rates in Otterverse Market are frozen, and files from
+existing listings are no longer delivered.
 
 If you'd like to keep Otterverse alive, you're more than welcome to. Spin up your own subgraph, build a
 new interface, fork it, improve it, make it yours. The contracts are permissionless, and the community
